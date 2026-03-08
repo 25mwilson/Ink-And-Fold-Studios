@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Ink & Fold Studio</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+
+body{
+font-family:Arial;
+margin:0;
+background:#f6f7fb;
+color:#333;
+}
+
+/* NAVBAR */
+
+nav{
+background:#111;
+padding:15px;
+position:sticky;
+top:0;
+}
+
+nav a{
+color:white;
+margin:15px;
+text-decoration:none;
+font-weight:bold;
+cursor:pointer;
+}
+
+/* HERO */
+
+.hero{
+height:400px;
+background-image:url("https://images.unsplash.com/photo-1513364776144-60967b0f800f");
+background-size:cover;
+background-position:center;
+display:flex;
+align-items:center;
+justify-content:center;
+color:white;
+text-align:center;
+}
+
+.hero h1{
+font-size:50px;
+background:rgba(0,0,0,0.5);
+padding:20px;
+border-radius:10px;
+}
+
+/* PAGE SECTIONS */
+
+.page{
+display:none;
+padding:40px;
+max-width:1100px;
+margin:auto;
+}
+
+.active{
+display:block;
+}
+
+/* CARDS */
+
+.card-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.card{
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 6px 15px rgba(0,0,0,0.15);
+text-align:center;
+}
+
+button{
+background:#ff6b6b;
+border:none;
+color:white;
+padding:10px 20px;
+border-radius:5px;
+cursor:pointer;
+}
+
+/* GALLERY */
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.gallery img{
+width:100%;
+border-radius:10px;
+cursor:pointer;
+box-shadow:0 6px 15px rgba(0,0,0,0.2);
+transition:0.2s;
+}
+
+.gallery img:hover{
+transform:scale(1.05);
+}
+
+/* FAQ */
+
+.faq{
+margin-bottom:20px;
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav>
+
+<a onclick="showPage('home')">Home</a>
+<a onclick="showPage('gallery')">Gallery</a>
+<a onclick="showPage('pricing')">Pricing</a>
+<a onclick="showPage('faq')">FAQs</a>
+<a onclick="showPage('order')">Order</a>
+
+</nav>
+
+<div class="hero">
+
+<h1>Ink & Fold Studio</h1>
+
+</div>
+
+<!-- HOME -->
+
+<section id="home" class="page active">
+
+<h2>Welcome</h2>
+
+<p>Welcome to Ink & Fold Studio. We create colourful handmade cards designed to make birthdays, holidays and celebrations extra special.</p>
+
+</section>
+
+<!-- GALLERY -->
+
+<section id="gallery" class="page">
+
+<h2>Card Gallery</h2>
+
+<div class="gallery">
+
+<img src="happy-birthday-tom.jpg" onclick="openImage(this)">
+<img src="merry-christmas-mama.jpg" onclick="openImage(this)">
+<img src="happy-birthday-man.jpg" onclick="openImage(this)">
+
+</div>
+
+</section>
+
+<!-- PRICING -->
+
+<section id="pricing" class="page">
+
+<h2>Pricing</h2>
+
+<div class="card-grid">
+
+<div class="card">
+<h3>Pre-Made Card</h3>
+<p>£2.50</p>
+<button onclick="order('Pre-Made Card')">Buy Now</button>
+</div>
+
+<div class="card">
+<h3>3–4 Word Card</h3>
+<p>£3</p>
+<button onclick="order('3–4 Word Card')">Buy Now</button>
+</div>
+
+<div class="card">
+<h3>4–5 Word Card + Drawing</h3>
+<p>£4</p>
+<button onclick="order('4–5 Word Card + Drawing')">Buy Now</button>
+</div>
+
+<div class="card">
+<h3>Premium Bundle</h3>
+<p>£15</p>
+<button onclick="order('Premium Bundle')">Buy Now</button>
+</div>
+
+</div>
+
+</section>
+
+<!-- FAQ -->
+
+<section id="faq" class="page">
+
+<h2>FAQs</h2>
+
+<div class="faq">
+<h3>Are the cards handmade?</h3>
+<p>Yes! Every card is designed and drawn by Ink & Fold Studio.</p>
+</div>
+
+<div class="faq">
+<h3>Can I request custom designs?</h3>
+<p>Yes — personalised cards include drawings and custom messages.</p>
+</div>
+
+<div class="faq">
+<h3>How long does delivery take?</h3>
+<p>Usually 3–5 days depending on location.</p>
+</div>
+
+</section>
+
+<!-- ORDER -->
+
+<section id="order" class="page">
+
+<h2>Checkout</h2>
+
+<p id="product"></p>
+
+<div id="customBox" style="display:none">
+
+<label>Add personalised drawing details:</label>
+
+<br><br>
+
+<textarea rows="4" style="width:100%"></textarea>
+
+</div>
+
+<br>
+
+<button>Proceed to Payment</button>
+
+</section>
+
+<script>
+
+/* PAGE SWITCH */
+
+function showPage(page){
+
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"))
+
+document.getElementById(page).classList.add("active")
+
+}
+
+/* ORDER BUTTON */
+
+function order(product){
+
+showPage("order")
+
+document.getElementById("product").innerText="Ordering: "+product
+
+if(product==="4–5 Word Card + Drawing" || product==="Premium Bundle"){
+document.getElementById("customBox").style.display="block"
+}
+else{
+document.getElementById("customBox").style.display="none"
+}
+
+}
+
+/* IMAGE VIEWER */
+
+function openImage(img){
+
+let viewer=document.createElement("div")
+
+viewer.style.position="fixed"
+viewer.style.top="0"
+viewer.style.left="0"
+viewer.style.width="100%"
+viewer.style.height="100%"
+viewer.style.background="rgba(0,0,0,0.8)"
+viewer.style.display="flex"
+viewer.style.alignItems="center"
+viewer.style.justifyContent="center"
+
+let large=document.createElement("img")
+
+large.src=img.src
+large.style.maxWidth="80%"
+large.style.borderRadius="10px"
+
+viewer.appendChild(large)
+
+viewer.onclick=function(){
+viewer.remove()
+}
+
+document.body.appendChild(viewer)
+
+}
+
+</script>
+
+</body>
+</html>
